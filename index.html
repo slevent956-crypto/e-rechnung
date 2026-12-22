@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>E-Rechnung</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="ZUGFeRD und XRechnung öffnen, lesen und drucken – direkt auf dem Gerät.">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="E-Rechnung">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <header>
+      <h1>E-Rechnung</h1>
+      <button id="theme" class="icon" type="button" aria-label="Helles oder dunkles Design"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="fill"/></svg></button>
+    </header>
+    <button id="open" class="primary" type="button">Rechnungen öffnen</button>
+    <input id="file" type="file" multiple hidden accept=".pdf,.xml,application/pdf,application/xml,text/xml">
+    <div id="errors" role="alert"></div>
+    <ul id="list" aria-label="Rechnungen"></ul>
+    <section id="bulk" hidden>
+      <h2 id="bulk-title"></h2>
+      <div class="actions" data-scope="all"></div>
+      <button id="clear" class="link" type="button">Liste leeren</button>
+    </section>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="drop" aria-hidden="true"><p>Rechnungen hier loslassen</p></div>
+<div id="toast" role="status"></div>
+<div id="print"></div>
+<noscript>Bitte JavaScript in den Safari-Einstellungen aktivieren.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
